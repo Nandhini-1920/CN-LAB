@@ -1,0 +1,56 @@
+import os
+import zipfile
+import urllib.request
+
+REPO_ZIP_URL = "https://github.com/Srujanrana07/DeepFake-Voice-Detection/archive/refs/heads/main.zip"
+ZIP_FILE = "repo.zip"
+EXTRACT_FOLDER = "repo_folder"
+OUTPUT_PDF = "DeepFake-Voice-Detection-Source-Code.pdf"
+
+
+def download_repo():
+    print("Downloading repository...")
+    urllib.request.urlretrieve(REPO_ZIP_URL, ZIP_FILE)
+    print("Download completed.")
+
+
+def extract_repo():
+    print("Extracting repository...")
+    with zipfile.ZipFile(ZIP_FILE, 'r') as zip_ref:
+        zip_ref.extractall(EXTRACT_FOLDER)
+    print("Extraction completed.")
+
+
+def create_pdf():
+    print("Creating PDF...")
+    
+    with open(OUTPUT_PDF, "w", encoding="utf-8") as pdf:
+        pdf.write("DeepFake Voice Detection - Source Code\n\n")
+        
+        for root, dirs, files in os.walk(EXTRACT_FOLDER):
+            for file in files:
+                if file.endswith((".py", ".txt", ".md", ".json", ".yaml", ".yml")):
+                    filepath = os.path.join(root, file)
+                    
+                    pdf.write("\n" + "="*80 + "\n")
+                    pdf.write(f"File: {filepath}\n")
+                    pdf.write("="*80 + "\n\n")
+                    
+                    try:
+                        with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                            pdf.write(f.read())
+                            pdf.write("\n\n")
+                    except:
+                        pdf.write("Error reading file\n")
+
+    print("PDF created successfully:", OUTPUT_PDF)
+
+
+def main():
+    download_repo()
+    extract_repo()
+    create_pdf()
+
+
+if __name__ == "__main__":
+    main()
